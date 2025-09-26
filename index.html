@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مستشفى ريسبكت - V11</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="intro-body">
+  <header class="topbar">
+    <div class="brand left-pack">
+      <img src="assets/logo.png" class="brand-logo" alt="شعار">
+      <span class="brand-title">مستشفى ريسبكت</span>
+    </div>
+    <div class="center-pack">
+      <div class="search-box disabled">
+        <input type="text" placeholder="ابحث بالاسم أو الرقم الوطني" disabled>
+        <span class="icon">🔍</span>
+      </div>
+    </div>
+    <div class="right-pack"></div>
+  </header>
+
+  <main class="intro">
+    <h1 class="intro-title">مرحبًا بك</h1>
+    <p class="intro-sub">اختر نوع الدخول</p>
+    <div class="role-grid">
+      <button class="role-card admin" id="adminEnter">مشرفين الصحة والإدارة</button>
+      <button class="role-card viewer" id="viewerEnter">أفراد الصحة (عرض فقط)</button>
+    </div>
+    <div class="intro-footer">© 2025 مستشفى ريسبكت</div>
+  </main>
+
+  <script>
+    document.getElementById('adminEnter').onclick = () => {
+      const pw = prompt('أدخل كلمة السر');
+      if (pw === '20025') {
+        localStorage.setItem('role', 'admin');
+        location.href = 'app.html';
+      } else {
+        alert('كلمة السر غير صحيحة');
+      }
+    };
+    document.getElementById('viewerEnter').onclick = () => {
+      localStorage.setItem('role', 'viewer');
+      location.href = 'app.html';
+    };
+  </script>
+</body>
+</html>

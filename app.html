@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة التأمين - V11</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand left-pack">
+      <img src="assets/logo.png" class="brand-logo" alt="شعار">
+      <span class="brand-title">مستشفى ريسبكت</span>
+    </div>
+
+    <div class="center-pack">
+      <div class="search-box">
+        <input id="searchInput" type="text" placeholder="ابحث بالاسم أو الرقم الوطني">
+        <span class="icon">🔍</span>
+      </div>
+    </div>
+
+    <div class="right-pack">
+      <div class="tabs">
+        <button class="tab t-all active" data-tab="all">الكل</button>
+        <button class="tab t-silver" data-tab="فضي">فضي</button>
+        <button class="tab t-gold" data-tab="ذهبي">ذهبي</button>
+        <button class="tab t-platinum" data-tab="بلاتيني">بلاتيني</button>
+        <button class="tab t-expired" data-tab="منتهي">منتهي</button>
+      </div>
+      <div class="actions">
+        <button id="addBtn" class="btn add">➕ إضافة</button>
+        <button id="deleteAllBtn" class="btn danger">🗑️ حذف الكل</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- لوحة الإضافة/التعديل (inline) -->
+  <section id="editorPanel" class="editor hidden">
+    <div class="editor-card">
+      <div class="editor-left">
+        <label class="lbl">الصورة</label>
+        <div class="preview-box">
+          <img id="previewImg" alt="معاينة"/>
+        </div>
+        <input id="imgInput" type="file" accept="image/*">
+      </div>
+      <div class="editor-right">
+        <div class="grid2">
+          <div>
+            <label class="lbl">الاسم</label>
+            <input id="nameInput" class="input" type="text" placeholder="الاسم">
+          </div>
+          <div>
+            <label class="lbl">الرقم الوطني</label>
+            <input id="natInput" class="input" type="text" placeholder="الرقم الوطني">
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label class="lbl">الفئة</label>
+            <select id="catInput" class="input">
+              <option>فضي</option>
+              <option>ذهبي</option>
+              <option>بلاتيني</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl">تاريخ الانتهاء</label>
+            <input id="expInput" class="input" type="date">
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button id="saveBtn" class="btn add">💾 حفظ</button>
+          <button id="cancelBtn" class="btn">✖ إلغاء</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="content">
+    <div id="noResults" class="no-results hidden">لا يوجد نتائج مطابقة</div>
+    <div id="cardsContainer" class="cards"></div>
+  </main>
+
+  <!-- مودال الصورة -->
+  <div id="imgModal" class="modal hidden">
+    <div class="modal-inner">
+      <button id="imgClose" class="icon-btn">✖</button>
+      <img id="imgBig" alt="">
+    </div>
+  </div>
+
+  <!-- مودال التأكيد -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="confirm">
+      <div id="confirmText">هل تريد الحذف؟</div>
+      <div class="confirm-actions">
+        <button id="confirmYes" class="btn danger">نعم</button>
+        <button id="confirmNo" class="btn">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
